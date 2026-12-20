@@ -238,7 +238,12 @@ function pageUrl(base, arg) {
 function start(port = PORT) {
 	return new Promise((resolve, reject) => {
 		server.once("error", reject);
-		server.listen(port, "127.0.0.1", () => resolve(`http://localhost:${server.address().port}/`));
+		server.listen(port, "127.0.0.1", () => {
+			const done = () => resolve(`http://localhost:${server.address().port}/`);
+			// Chromium tries ::1 first for "localhost" and only falls back to 127.0.0.1 after 300 ms, so listen there too
+			// (optional: the machine may have no IPv6)
+			http.createServer((req, res) => server.emit("request", req, res)).once("error", done).listen(server.address().port, "::1", done);
+		});
 	});
 }
 

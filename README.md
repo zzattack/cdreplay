@@ -38,7 +38,8 @@ and adds a seek bar and observer overlays on top of it. All rendering and simula
    folder to extract and load unpacked. Firefox: install the signed `.xpi` from the release. Append `&web` to a replay
    link to get the web client instead.
 
-Keys in a replay: space pause, comma/period seek 10 s, `<` `>` seek 1 min, F12 developer tools (`window.cdr`).
+Keys in a replay: space pause, comma/period seek 10 s, `<` `>` seek 1 min, Ctrl+wheel zoom (zoom out to see more of the
+map, Ctrl+0 resets), F12 developer tools (`window.cdr`).
 
 ## Credits
 

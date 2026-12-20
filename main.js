@@ -43,6 +43,8 @@ async function openReplay(arg) {
 		// the replay screen's beforeunload guard would otherwise cancel the close silently
 		win.webContents.on("will-prevent-unload", e => e.preventDefault());
 		win.webContents.on("before-input-event", (e, input) => { if (input.key === "F12" && input.type === "keyDown") win.webContents.toggleDevTools(); });
+		// Electron reports ctrl+wheel but does not zoom by itself; zooming out shows more of the map, as in a browser
+		win.webContents.on("zoom-changed", (e, dir) => win.webContents.setZoomLevel(win.webContents.getZoomLevel() + (dir === "in" ? 0.5 : -0.5)));
 		// external links (patch notes, discord) go to the system browser
 		win.webContents.setWindowOpenHandler(({ url }) => { if (!url.startsWith(base)) shell.openExternal(url); return { action: "deny" }; });
 	}
