@@ -1,6 +1,6 @@
 {
   "name": "cdreplay",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Standalone Chrono Divide replay viewer with seeking",
   "private": true,
   "main": "main.js",
